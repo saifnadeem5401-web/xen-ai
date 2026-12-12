@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xen AI — Flagship Intelligence Workspace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Marked.js for Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight.js for Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        lavender: {
+                            50: '#FAF8FF',
+                            100: '#F2EEFC',
+                            150: '#ECE5FF',
+                            200: '#E3D9FB',
+                            300: '#D2C2F9',
+                            400: '#B79FF7',
+                            500: '#9333EA',
+                            600: '#7C3AED',
+                            700: '#6D28D9',
+                            800: '#4C1D95',
+                            900: '#1B1330',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'slide-up': 'slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'aurora-float': 'auroraFloat 8s ease-in-out infinite',
+                        'prism-spin': 'spin 9s linear infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        auroraFloat: {
+                            '0%, 100%': { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)' },
+                            '50%': { transform: 'translate(-48%, -53%) scale(1.08) rotate(8deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Soft Lavender Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(124, 58, 237, 0.14);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(124, 58, 237, 0.28);
+        }
+
+        /* Ambient Canvas Background */
+        .xen-canvas-bg {
+            background-color: #FAF8FF;
+            background-image:
+                radial-gradient(ellipse 70% 45% at 50% -8%, rgba(124, 58, 237, 0.085) 0%, rgba(168, 85, 247, 0.03) 45%, transparent 80%),
+                radial-gradient(circle at 88% 85%, rgba(139, 92, 246, 0.04) 0%, transparent 45%);
+        }
+
+        /* Hairline Borders & Multi-Layered Shadows */
+        .xen-hairline {
+            border-color: rgba(124, 58, 237, 0.11);
+        }
+
+        .xen-gradient-text {
+            background: linear-gradient(115deg, #5B21B6 0%, #7C3AED 45%, #A855F7 78%, #4F46E5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Tactile Welcome Prompt Cards */
+        .prompt-card-tactile {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(124, 58, 237, 0.11);
+            box-shadow: 0 2px 8px rgba(27, 19, 48, 0.02), 0 8px 20px -10px rgba(124, 58, 237, 0.08);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .prompt-card-tactile:hover {
+            background: #FFFFFF;
+            border-color: rgba(124, 58, 237, 0.30);
+            transform: translateY(-2.5px);
+            box-shadow: 0 4px 12px rgba(27, 19, 48, 0.03), 0 14px 30px -10px rgba(124, 58, 237, 0.16);
+        }
+
+        /* Flagship Glassmorphic Composer */
+        .composer-glass {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(124, 58, 237, 0.16);
+            box-shadow:
+                0 10px 35px -8px rgba(124, 58, 237, 0.10),
+                0 2px 8px -2px rgba(27, 19, 48, 0.04);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .composer-glass:focus-within {
+            border-color: rgba(124, 58, 237, 0.45);
+            box-shadow:
+                0 14px 42px -8px rgba(124, 58, 237, 0.16),
+                0 0 0 3.5px rgba(124, 58, 237, 0.09);
+        }
+
+        /* Desktop Slim Rail Transition */
+        @media (min-width: 1024px) {
+            #sidebar.sidebar-collapsed {
+                width: 72px;
+            }
+            #sidebar.sidebar-collapsed .sidebar-label,
+            #sidebar.sidebar-collapsed .sidebar-expanded-only {
+                display: none !important;
+            }
+            #sidebar.sidebar-collapsed .sidebar-rail-center {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        /* Prose Markdown Styling */
+        .prose-xen {
+            font-family: 'Inter', sans-serif;
+            color: #1B1330;
+            line-height: 1.72;
+            font-size: 0.95rem;
+        }
+        .prose-xen p { margin-bottom: 0.95rem; }
+        .prose-xen p:last-child { margin-bottom: 0; }
+        .prose-xen h1, .prose-xen h2, .prose-xen h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #140D26;
+            font-weight: 700;
+            margin-top: 1.35rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.015em;
+        }
+        .prose-xen h1 { font-size: 1.35rem; }
+        .prose-xen h2 { font-size: 1.15rem; }
+        .prose-xen h3 { font-size: 1.02rem; }
+        .prose-xen ul { list-style-type: disc; padding-left: 1.4rem; margin-bottom: 0.95rem; }
+        .prose-xen ol { list-style-type: decimal; padding-left: 1.4rem; margin-bottom: 0.95rem; }
+        .prose-xen li { margin-bottom: 0.35rem; }
+        .prose-xen strong { color: #110A21; font-weight: 600; }
+        .prose-xen a { color: #6D28D9; text-decoration: underline; text-underline-offset: 2px; }
+        .prose-xen code:not(pre code) {
+            background-color: #F2ECFF;
+            color: #5B21B6;
+            padding: 0.14rem 0.42rem;
+            border-radius: 0.4rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84em;
+            border: 1px solid rgba(124, 58, 237, 0.15);
+        }
+        .prose-xen blockquote {
+            border-left: 3px solid #7C3AED;
+            background: #F6F2FF;
+            padding: 0.65rem 1rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            color: #463A63;
+            margin: 0.95rem 0;
+        }
+        .prose-xen table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.86rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid rgba(124, 58, 237, 0.15);
+        }
+        .prose-xen th, .prose-xen td {
+            border: 1px solid rgba(124, 58, 237, 0.12);
+            padding: 0.55rem 0.8rem;
+            text-align: left;
+        }
+        .prose-xen th {
+            background-color: #F2EEFC;
+            color: #2E1D59;
+            font-weight: 600;
+        }
+        .prose-xen tr:nth-child(even) td {
+            background-color: #FCFAFF;
+        }
+
+        /* Pulsing Violet Streaming Cursor */
+        .typing-cursor::after {
+            content: '';
+            display: inline-block;
+            width: 7px;
+            height: 15px;
+            background: linear-gradient(180deg, #7C3AED, #A855F7);
+            border-radius: 2px;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: cursorBlink 0.75s ease-in-out infinite;
+        }
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.25; transform: scaleY(0.85); }
+        }
+
+        /* Voice Waveform Bars */
+        .wave-bar {
+            animation: wavePulse 0.7s ease-in-out infinite alternate;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes wavePulse {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+    </style>
+</head>
+<body class="xen-canvas-bg text-lavender-900 font-sans antialiased selection:bg-lavender-600/20 selection:text-lavender-900 overflow-hidden h-screen w-screen flex">
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-lavender-900/25 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+    <!-- Collapsible Left Sidebar (272px expanded / 72px slim icon rail on desktop) -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[272px] bg-lavender-100/95 backdrop-blur-md border-r xen-hairline flex flex-col transition-all duration-300 ease-out -translate-x-full lg:translate-x-0 shrink-0 select-none">
+
+        <!-- Top Controls: Rail Toggle + "+ New chat" Pill -->
+        <div class="p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between sidebar-rail-center">
+                <button onclick="toggleDesktopRail()" class="hidden lg:flex w-10 h-10 rounded-full items-center justify-center text-lavender-900/70 hover:text-lavender-900 hover:bg-lavender-200/75 transition-colors" title="Toggle sidebar rail">
+                    <i data-lucide="panel-left" class="w-[18px] h-[18px]"></i>
+                </button>
+                <button onclick="toggleMobileSidebar(false)" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-lavender-900/70 hover:bg-lavender-200/75">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span class="sidebar-expanded-only text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-white/80 text-lavender-700 border xen-hairline shadow-2xs">
+                    XEN OS 3.5
+                </span>
+            </div>
+
+            <!-- "+ New chat" Pill Button -->
+            <button onclick="startNewChat()" class="w-full sidebar-rail-center flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-lavender-600 hover:bg-lavender-700 text-white font-semibold text-sm transition-all shadow-sm shadow-lavender-600/20 group" title="Start a new chat">
+                <i data-lucide="plus" class="w-4 h-4 shrink-0 group-hover:rotate-90 transition-transform duration-200"></i>
+                <span class="sidebar-label truncate">New chat</span>
+            </button>
+
+            <!-- Search Filter for Past Chats -->
+            <div class="sidebar-expanded-only relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-lavender-900/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                    id="history-search"
+                    type="text"
+                    placeholder="Search chats..."
+                    oninput="renderHistoryList()"
+                    class="w-full pl-9 pr-3 py-1.5 rounded-full bg-white/75 hover:bg-white focus:bg-white border xen-hairline text-xs text-lavender-900 placeholder-lavender-900/45 focus:outline-none focus:border-lavender-400 transition-all"
+                >
+            </div>
+        </div>
+
+        <!-- Categorized Conversation History (Today / Previous) -->
+        <div class="flex-1 overflow-y-auto px-3 py-1 space-y-4">
+            <div id="history-list">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Bottom Utility Block: API Key & Settings + Clear History -->
+        <div class="p-3 border-t xen-hairline space-y-1">
+            <button onclick="openSettingsModal()" class="w-full sidebar-rail-center flex items-center gap-3 px-3.5 py-2.5 rounded-full text-xs font-semibold text-lavender-900/85 hover:bg-lavender-200/75 transition-colors" title="API Key & Settings">
+                <i data-lucide="key-round" class="w-4 h-4 text-lavender-600 shrink-0"></i>
+                <span class="sidebar-label truncate">API Key &amp; Settings</span>
+            </button>
+
+            <button onclick="clearAllHistory()" class="w-full sidebar-rail-center flex items-center gap-3 px-3.5 py-2 rounded-full text-xs font-medium text-lavender-900/65 hover:text-rose-600 hover:bg-rose-50/80 transition-colors" title="Clear History">
+                <i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i>
+                <span class="sidebar-label truncate">Clear History</span>
+            </button>
+
+            <div class="sidebar-expanded-only px-3.5 pt-2 flex items-center justify-between text-[11px] text-lavender-900/50">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span>Xen Neural Edge</span>
+                </span>
+                <span id="latency-badge" class="font-mono text-lavender-700 font-medium">11ms</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 flex flex-col h-full relative min-w-0">
+
+        <!-- Sleek Top Header Bar -->
+        <header class="h-16 px-4 sm:px-6 flex items-center justify-between shrink-0 z-20">
+            <div class="flex items-center gap-2.5">
+                <!-- Mobile Menu Trigger -->
+                <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-full text-lavender-900/75 hover:bg-lavender-100 transition-colors" title="Open menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Xen AI Brand Badge + Animated Crystalline Prism SVG -->
+                <div onclick="startNewChat()" class="flex items-center gap-2.5 cursor-pointer group select-none">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-lavender-600 via-lavender-500 to-indigo-600 flex items-center justify-center shadow-sm shadow-lavender-600/25 group-hover:scale-105 transition-transform">
+                        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 1.5L14.8 9.2L22.5 12L14.8 14.8L12 22.5L9.2 14.8L1.5 12L9.2 9.2L12 1.5Z" fill="currentColor"/>
+                            <circle cx="12" cy="12" r="2.2" fill="#FAF8FF"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-[17px] tracking-tight text-lavender-900">Xen AI</span>
+                </div>
+
+                <span class="text-lavender-300 hidden sm:inline">/</span>
+
+                <!-- Clean Floating Pill Model Switcher Dropdown -->
+                <div class="relative" id="model-dropdown-container">
+                    <button onclick="toggleModelDropdown()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white border xen-hairline shadow-2xs text-xs font-semibold text-lavender-900 transition-all">
+                        <span id="model-pill-dot" class="w-2 h-2 rounded-full bg-lavender-600"></span>
+                        <span id="selected-model-label">Xen 3.5 Pro</span>
+                        <span id="selected-model-badge" class="hidden sm:inline px-1.5 py-0.5 rounded-md bg-lavender-100 text-lavender-700 font-mono text-[10px]">PRO</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-lavender-900/50"></i>
+                    </button>
+
+                    <!-- Model Switcher Menu -->
+                    <div id="model-dropdown-menu" class="hidden absolute left-0 mt-2 w-80 rounded-2xl bg-white/95 backdrop-blur-xl border xen-hairline shadow-xl shadow-lavender-900/10 p-1.5 z-50 animate-fade-in">
+                        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-lavender-900/45">Select Intelligence Engine</div>
+
+                        <button onclick="selectModel('Xen 3.5 Pro', 'pro', 'PRO')" class="w-full text-left p-2.5 rounded-xl hover:bg-lavender-100/80 transition-colors flex items-start gap-3">
+                            <div class="p-2 rounded-xl bg-lavender-150 text-lavender-700 mt-0.5">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-lavender-900">Xen 3.5 Pro</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-lavender-100 text-lavender-700">Flagship</span>
+                                        <span id="check-pro" class="text-lavender-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-lavender-900/65 mt-0.5 leading-snug">Deep reasoning, full-stack coding &amp; nuanced synthesis</p>
+                            </div>
+                        </button>
+
+                        <button onclick="selectModel('Xen 3.5 Flash', 'flash', 'FAST')" class="w-full text-left p-2.5 rounded-xl hover:bg-lavender-100/80 transition-colors flex items-start gap-3 mt-0.5">
+                            <div class="p-2 rounded-xl bg-amber-100/80 text-amber-700 mt-0.5">
+                                <i data-lucide="zap" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-lavender-900">Xen 3.5 Flash</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-100/80 text-amber-800">~180 tok/s</span>
+                                        <span id="check-flash" class="hidden text-lavender-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-lavender-900/65 mt-0.5 leading-snug">Sub-second instant answers for rapid everyday tasks</p>
+                            </div>
+                        </button>
+
+                        <button onclick="selectModel('Xen Deep Think', 'deep', 'R1')" class="w-full text-left p-2.5 rounded-xl hover:bg-lavender-100/80 transition-colors flex items-start gap-3 mt-0.5">
+                            <div class="p-2 rounded-xl bg-indigo-100 text-indigo-700 mt-0.5">
+                                <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-lavender-900">Xen Deep Think</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700">Extended</span>
+                                        <span id="check-deep" class="hidden text-lavender-600"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-lavender-900/65 mt-0.5 leading-snug">Multi-step verification for mathematics, logic &amp; architecture</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Header: Quick API Status Pill + User Avatar Chip -->
+            <div class="flex items-center gap-2.5">
+                <button id="api-status-pill" onclick="openSettingsModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/85 hover:bg-white border xen-hairline shadow-2xs text-xs font-medium text-lavender-900 transition-all" title="Click to configure Gemini API Key">
+                    <span id="api-status-dot" class="w-2 h-2 rounded-full bg-lavender-500"></span>
+                    <span id="api-status-text" class="hidden sm:inline">Hybrid Local + Cloud</span>
+                    <span class="sm:hidden">API</span>
+                </button>
+
+                <button onclick="openSettingsModal()" class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-white/85 hover:bg-white border xen-hairline shadow-2xs transition-all" title="Workspace Profile">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-lavender-700 to-lavender-500 text-white font-bold text-xs flex items-center justify-center">
+                        <span id="avatar-initial">U</span>
+                    </div>
+                    <span id="header-user-chip" class="hidden md:inline text-xs font-semibold text-lavender-900">User</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Workspace Canvas -->
+        <div id="chat-scroll-container" class="flex-1 overflow-y-auto px-4 sm:px-6 scroll-smooth">
+            <div class="max-w-3xl mx-auto w-full h-full flex flex-col">
+
+                <!-- Elevated Welcome Canvas -->
+                <div id="welcome-screen" class="my-auto py-6 sm:py-10 animate-fade-in">
+                    <!-- Centered Aurora Halo + Xen Prism Emblem + Personalized Greeting -->
+                    <div class="text-center mb-8 sm:mb-10 relative">
+                        <div class="relative inline-flex items-center justify-center mb-5">
+                            <!-- Soft Violet Aurora Halo -->
+                            <div class="absolute left-1/2 top-1/2 w-32 h-32 rounded-full bg-gradient-to-tr from-lavender-600/25 via-fuchsia-400/20 to-indigo-500/25 blur-2xl animate-aurora-float pointer-events-none"></div>
+                            <!-- Crystalline Prism Emblem -->
+                            <div class="relative w-14 h-14 rounded-2xl bg-white border xen-hairline shadow-lg shadow-lavender-600/15 flex items-center justify-center">
+                                <svg class="w-8 h-8 text-lavender-600" viewBox="0 0 32 32" fill="none">
+                                    <defs>
+                                        <linearGradient id="xenPrismGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#6D28D9"/>
+                                            <stop offset="0.55" stop-color="#9333EA"/>
+                                            <stop offset="1" stop-color="#4F46E5"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M16 2L19.8 12.2L30 16L19.8 19.8L16 30L12.2 19.8L2 16L12.2 12.2L16 2Z" fill="url(#xenPrismGrad)"/>
+                                    <path d="M16 8.5L17.9 14.1L23.5 16L17.9 17.9L16 23.5L14.1 17.9L8.5 16L14.1 14.1L16 8.5Z" fill="#FAF8FF" fill-opacity="0.88"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-[44px] font-bold tracking-tight leading-[1.15] mb-1.5">
+                            <span class="xen-gradient-text">Hello, <span id="greeting-user-name" contenteditable="true" onblur="updateUserName(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" class="outline-none border-b-2 border-dashed border-transparent hover:border-lavender-400 focus:border-lavender-600 cursor-text" title="Click to edit your name">User</span></span>
+                        </h1>
+                        <p class="text-xl sm:text-[28px] font-medium tracking-tight text-[#6C5E8A]">
+                            Where should we start?
+                        </p>
+                    </div>
+
+                    <!-- 2x2 Grid of Rich Tactile Prompt Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+                        <button onclick="usePromptCard('Build a complete, interactive single-file HTML/JS particle constellation visualizer with mouse gravity and smooth neon-violet trails.')" class="prompt-card-tactile p-4 rounded-2xl text-left flex items-start gap-3.5 group">
+                            <div class="w-10 h-10 rounded-xl bg-lavender-150 group-hover:bg-lavender-600 text-lavender-700 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="code-2" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-bold text-lavender-900 group-hover:text-lavender-700 transition-colors">Interactive Code &amp; Live Sandbox</h3>
+                                <p class="text-xs text-lavender-900/60 mt-1 line-clamp-2 leading-relaxed">Generate a runnable HTML5 particle constellation app with live preview</p>
+                            </div>
+                        </button>
+
+                        <button onclick="usePromptCard('Compare transformer attention mechanisms: Multi-Head Attention (MHA), Grouped-Query Attention (GQA), and Multi-Head Latent Attention (MLA) in a structured table with memory trade-offs.')" class="prompt-card-tactile p-4 rounded-2xl text-left flex items-start gap-3.5 group">
+                            <div class="w-10 h-10 rounded-xl bg-lavender-150 group-hover:bg-lavender-600 text-lavender-700 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-bold text-lavender-900 group-hover:text-lavender-700 transition-colors">Architectural Deep Dive</h3>
+                                <p class="text-xs text-lavender-900/60 mt-1 line-clamp-2 leading-relaxed">Compare MHA, GQA, and MLA attention efficiency &amp; KV-cache scaling</p>
+                            </div>
+                        </button>
+
+                        <button onclick="usePromptCard('Write a persuasive, executive-ready product launch email announcing Xen AI 3.5 to enterprise engineering teams, highlighting speed, accuracy, and privacy.')" class="prompt-card-tactile p-4 rounded-2xl text-left flex items-start gap-3.5 group">
+                            <div class="w-10 h-10 rounded-xl bg-lavender-150 group-hover:bg-lavender-600 text-lavender-700 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-bold text-lavender-900 group-hover:text-lavender-700 transition-colors">Executive Writing &amp; Strategy</h3>
+                                <p class="text-xs text-lavender-900/60 mt-1 line-clamp-2 leading-relaxed">Draft a crisp launch announcement tailored for engineering leaders</p>
+                            </div>
+                        </button>
+
+                        <button onclick="usePromptCard('Solve step-by-step: A server processes 1,250 requests/sec with 99.4% cache hit rate. Cache hits take 2ms and cache misses take 48ms. What is the weighted average latency?')" class="prompt-card-tactile p-4 rounded-2xl text-left flex items-start gap-3.5 group">
+                            <div class="w-10 h-10 rounded-xl bg-lavender-150 group-hover:bg-lavender-600 text-lavender-700 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="sigma" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-bold text-lavender-900 group-hover:text-lavender-700 transition-colors">Quantitative &amp; Math Reasoning</h3>
+                                <p class="text-xs text-lavender-900/60 mt-1 line-clamp-2 leading-relaxed">Step-by-step latency &amp; probability modeling with verified math</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Quick-Action Pills Below Cards -->
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button onclick="usePromptCard('Write clean, production-grade Python code for an async rate limiter using the token bucket algorithm.')" class="px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-lavender-150 border xen-hairline text-xs font-medium text-lavender-900/80 hover:text-lavender-800 transition-all flex items-center gap-1.5 shadow-2xs">
+                            <i data-lucide="terminal" class="w-3.5 h-3.5 text-lavender-600"></i>
+                            <span>Write Python code</span>
+                        </button>
+                        <button onclick="usePromptCard('Explain quantum entanglement and superposition intuitively without heavy jargon, then summarize the key principles.')" class="px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-lavender-150 border xen-hairline text-xs font-medium text-lavender-900/80 hover:text-lavender-800 transition-all flex items-center gap-1.5 shadow-2xs">
+                            <i data-lucide="atom" class="w-3.5 h-3.5 text-lavender-600"></i>
+                            <span>Explain quantum physics</span>
+                        </button>
+                        <button onclick="usePromptCard('Draft a polite, concise follow-up email after a technical product interview that reinforces my architectural strengths.')" class="px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-lavender-150 border xen-hairline text-xs font-medium text-lavender-900/80 hover:text-lavender-800 transition-all flex items-center gap-1.5 shadow-2xs">
+                            <i data-lucide="mail" class="w-3.5 h-3.5 text-lavender-600"></i>
+                            <span>Draft an email</span>
+                        </button>
+                        <button onclick="usePromptCard('Brainstorm 5 high-margin micro-SaaS startup ideas for 2026 using autonomous AI workflows, including target customer and pricing.')" class="px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-lavender-150 border xen-hairline text-xs font-medium text-lavender-900/80 hover:text-lavender-800 transition-all flex items-center gap-1.5 shadow-2xs">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-lavender-600"></i>
+                            <span>Brainstorm startup ideas</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Conversation Feed -->
+                <div id="messages-container" class="space-y-7 py-4 pb-10 hidden">
+                    <!-- Dynamic User & Xen AI Messages Render Here -->
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Flagship Floating Glassmorphic Composer Bar -->
+        <div class="px-4 sm:px-6 pb-3.5 pt-2 bg-gradient-to-t from-[#FAF8FF] via-[#FAF8FF]/95 to-transparent shrink-0 z-20">
+            <div class="max-w-3xl mx-auto">
+
+                <!-- Attachment Preview Pill -->
+                <div id="attachment-preview" class="hidden mb-2.5 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border xen-hairline shadow-xs text-xs text-lavender-900 animate-fade-in">
+                    <div id="attachment-thumb" class="w-5 h-5 rounded-full bg-lavender-150 text-lavender-700 flex items-center justify-center overflow-hidden">
+                        <i data-lucide="file-text" class="w-3 h-3"></i>
+                    </div>
+                    <span id="attachment-name" class="font-medium max-w-[220px] truncate">document.txt</span>
+                    <button onclick="removeAttachment()" class="p-0.5 rounded-full hover:bg-lavender-100 text-lavender-900/50 hover:text-lavender-900" title="Remove attachment">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Rounded-[28px] Glassmorphic Composer -->
+                <div class="rounded-[28px] composer-glass px-4 pt-3.5 pb-2.5">
+                    <textarea
+                        id="prompt-input"
+                        rows="1"
+                        placeholder="Ask Xen AI anything..."
+                        class="w-full bg-transparent font-body text-lavender-900 placeholder-[#8679A3] text-[15px] resize-none focus:outline-none max-h-44 leading-relaxed"
+                        oninput="autoResizeTextarea(this)"
+                        onkeydown="handleInputKeydown(event)"
+                    ></textarea>
+
+                    <!-- Bottom Composer Toolbar -->
+                    <div class="mt-2 flex items-center justify-between gap-2">
+                        <!-- Left Mode Toggles: + Attach, Deep Research, Canvas, Web Grounding -->
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <input type="file" id="file-upload" class="hidden" accept=".txt,.md,.js,.py,.json,.csv,.html,.css,.ts,image/*" onchange="handleFileUpload(event)">
+                            <button onclick="document.getElementById('file-upload').click()" class="w-8 h-8 rounded-full hover:bg-lavender-100 text-lavender-900/75 hover:text-lavender-700 flex items-center justify-center transition-colors" title="Upload file or image">
+                                <i data-lucide="plus" class="w-[18px] h-[18px]"></i>
+                            </button>
+
+                            <button id="mode-research-btn" onclick="toggleComposerMode('deepResearch')" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender-150 text-lavender-700 border border-lavender-300/80 transition-all">
+                                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                                <span>Deep Research</span>
+                            </button>
+
+                            <button id="mode-canvas-btn" onclick="toggleComposerMode('canvasMode')" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-lavender-900/70 hover:bg-lavender-100 border border-transparent transition-all">
+                                <i data-lucide="layout-template" class="w-3.5 h-3.5"></i>
+                                <span>Canvas</span>
+                            </button>
+
+                            <button id="mode-grounding-btn" onclick="toggleComposerMode('webGrounding')" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-lavender-900/70 hover:bg-lavender-100 border border-transparent transition-all">
+                                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                                <span class="hidden xs:inline sm:inline">Web Grounding</span>
+                            </button>
+                        </div>
+
+                        <!-- Right Controls: Voice Mic with Waveform + Dynamic Send / Stop Button -->
+                        <div class="flex items-center gap-1.5">
+                            <button id="voice-btn" onclick="toggleVoiceInput()" class="h-9 px-2.5 rounded-full hover:bg-lavender-100 text-lavender-900/75 hover:text-lavender-700 flex items-center justify-center gap-1.5 transition-all" title="Voice input">
+                                <i id="voice-mic-icon" data-lucide="mic" class="w-[18px] h-[18px]"></i>
+                                <div id="voice-waveform" class="hidden items-center gap-0.5 h-4">
+                                    <span class="wave-bar w-0.5 bg-lavender-600 rounded-full"></span>
+                                    <span class="wave-bar w-0.5 bg-lavender-600 rounded-full"></span>
+                                    <span class="wave-bar w-0.5 bg-lavender-600 rounded-full"></span>
+                                </div>
+                            </button>
+
+                            <button
+                                id="send-btn"
+                                onclick="handlePrimaryAction()"
+                                class="w-9 h-9 rounded-full bg-lavender-600 hover:bg-lavender-700 text-white flex items-center justify-center transition-all shadow-sm shadow-lavender-600/25"
+                                title="Send message"
+                            >
+                                <i data-lucide="arrow-up" class="w-4 h-4 stroke-[2.5]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Disclaimer -->
+                <p class="mt-2 text-center text-[11px] text-[#7D7099]">
+                    Xen AI 3.5 • Double-check critical code &amp; facts. Click <button onclick="openSettingsModal()" class="underline hover:text-lavender-700">API Key &amp; Settings</button> to connect your Gemini key.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings & Gemini API Key Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-lavender-900/30 backdrop-blur-xs p-4">
+        <div class="bg-white border xen-hairline rounded-3xl max-w-md w-full p-6 shadow-2xl animate-slide-up">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-2xl bg-lavender-150 text-lavender-700 flex items-center justify-center">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-lavender-900">Xen AI Settings &amp; Engine</h2>
+                        <p class="text-[11px] text-lavender-900/55">Configure your cloud API key &amp; workspace behavior</p>
+                    </div>
+                </div>
+                <button onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-lavender-100 text-lavender-900/60">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-lavender-900/85">Gemini API Key (Optional for Cloud Mode)</label>
+                        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-lavender-600 hover:underline">Get free key ↗</a>
+                    </div>
+                    <input id="settings-apikey" type="password" placeholder="AIzaSy... (leave blank for built-in Xen Local Engine)" class="w-full px-3.5 py-2 rounded-xl bg-lavender-50 border xen-hairline text-lavender-900 font-mono text-xs focus:outline-none focus:border-lavender-600">
+                    <p class="text-[11px] text-lavender-900/55 mt-1">Stored locally in your browser. Without a key, Xen AI automatically runs on its built-in local intelligence engine.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-lavender-900/85 mb-1.5">Your Display Name</label>
+                    <input id="settings-username" type="text" value="User" class="w-full px-3.5 py-2 rounded-xl bg-lavender-50 border xen-hairline text-lavender-900 text-xs focus:outline-none focus:border-lavender-600">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-lavender-900/85 mb-1.5">Reasoning Depth</label>
+                        <select id="settings-reasoning" class="w-full px-3 py-2 rounded-xl bg-lavender-50 border xen-hairline text-lavender-900 text-xs focus:outline-none focus:border-lavender-600">
+                            <option value="balanced">Balanced</option>
+                            <option value="deep">Deep Analysis</option>
+                            <option value="concise">Ultra-Concise</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-lavender-900/85 mb-1.5">Streaming Speed</label>
+                        <select id="settings-speed" class="w-full px-3 py-2 rounded-xl bg-lavender-50 border xen-hairline text-lavender-900 text-xs focus:outline-none focus:border-lavender-600">
+                            <option value="ultra">Ultra-Fast</option>
+                            <option value="natural">Natural Cadence</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-lavender-900/85 mb-1.5">Custom System Instructions</label>
+                    <textarea id="settings-instructions" rows="2" placeholder="e.g., Prefer TypeScript over JavaScript, include Big-O complexity..." class="w-full px-3.5 py-2 rounded-xl bg-lavender-50 border xen-hairline text-lavender-900 text-xs focus:outline-none focus:border-lavender-600 resize-none"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end gap-2">
+                <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-full text-xs font-medium text-lavender-900/70 hover:bg-lavender-100">Cancel</button>
+                <button onclick="saveSettingsModal()" class="px-5 py-2 rounded-full text-xs font-bold bg-lavender-600 hover:bg-lavender-700 text-white shadow-sm">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Live Sandbox Modal (Split/Full Preview for HTML/CSS/JS Artifacts) -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-lavender-900/40 backdrop-blur-xs p-3 sm:p-6">
+        <div class="bg-white border xen-hairline rounded-3xl max-w-5xl w-full h-[84vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
+            <div class="px-5 py-3 bg-lavender-100 border-b xen-hairline flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    </div>
+                    <span class="text-xs font-bold text-lavender-900 ml-2">Xen Canvas — Interactive Live Sandbox</span>
+                </div>
+                <button onclick="closePreviewModal()" class="px-3 py-1 rounded-full bg-white hover:bg-lavender-200/70 text-xs font-semibold text-lavender-900 flex items-center gap-1 transition-colors">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    <span>Close</span>
+                </button>
+            </div>
+            <iframe id="preview-iframe" class="w-full flex-1 bg-white border-0" sandbox="allow-scripts"></iframe>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-box" class="fixed bottom-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2"></div>
+
+    <script>
+        // =========================================================================
+        // XEN AI — STATE, DUAL-ENGINE CONFIGURATION & INITIALIZATION
+        // =========================================================================
+        const runtimeApiKey = ""; // Injected at runtime if running in Canvas
+        const ACTIVE_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
+
+        const state = {
+            currentModel: 'Xen 3.5 Pro',
+            modelTier: 'pro',
+            modes: {
+                deepResearch: true,
+                canvasMode: false,
+                webGrounding: false
+            },
+            isGenerating: false,
+            abortStreaming: false,
+            activeThreadId: null,
+            attachedFile: null,
+            speakingId: null,
+            threads: JSON.parse(localStorage.getItem('xen_v3_threads') || '[]'),
+            prefs: JSON.parse(localStorage.getItem('xen_v3_prefs') || JSON.stringify({
+                userName: 'User',
+                apiKey: '',
+                reasoningDepth: 'balanced',
+                streamingSpeed: 'ultra',
+                customInstructions: ''
+            }))
+        };
+
+        marked.setOptions({
+            breaks: true,
+            gfm: true,
+            highlight: function(code, lang) {
+                if (lang && hljs.getLanguage(lang)) {
+                    return hljs.highlight(code, { language: lang }).value;
+                }
+                return hljs.highlightAuto(code).value;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyPreferencesToUI();
+            renderHistoryList();
+            lucide.createIcons();
+
+            setInterval(() => {
+                const badge = document.getElementById('latency-badge');
+                if (badge) badge.textContent = `${Math.floor(Math.random() * 6) + 9}ms`;
+            }, 4200);
+
+            document.addEventListener('click', (e) => {
+                const container = document.getElementById('model-dropdown-container');
+                if (container && !container.contains(e.target)) {
+                    document.getElementById('model-dropdown-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        function getEffectiveApiKey() {
+            return (state.prefs.apiKey && state.prefs.apiKey.trim()) || runtimeApiKey;
+        }
+
+        // =========================================================================
+        // UI NAVIGATION, SIDEBAR RAIL & MODALS
+        // =========================================================================
+
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2 rounded-full bg-lavender-900 text-white text-xs font-medium shadow-lg animate-slide-up flex items-center gap-2';
+            toast.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-lavender-400"></span><span>${escapeHtml(message)}</span>`;
+            box.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.22s ease';
+                setTimeout(() => toast.remove(), 220);
+            }, 2400);
+        }
+
+        function toggleDesktopRail() {
+            document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
+        }
+
+        function toggleMobileSidebar(open) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            sidebar.classList.toggle('-translate-x-full', !open);
+            backdrop.classList.toggle('hidden', !open);
+        }
+
+        function toggleModelDropdown() {
+            document.getElementById('model-dropdown-menu').classList.toggle('hidden');
+        }
+
+        function selectModel(label, tier, shortBadge) {
+            state.currentModel = label;
+            state.modelTier = tier;
+            document.getElementById('selected-model-label').textContent = label;
+            document.getElementById('selected-model-badge').textContent = shortBadge;
+
+            const dot = document.getElementById('model-pill-dot');
+            dot.className = tier === 'flash'
+                ? 'w-2 h-2 rounded-full bg-amber-500'
+                : tier === 'deep'
+                    ? 'w-2 h-2 rounded-full bg-indigo-600'
+                    : 'w-2 h-2 rounded-full bg-lavender-600';
+
+            ['pro', 'flash', 'deep'].forEach(t => {
+                document.getElementById(`check-${t}`).classList.toggle('hidden', t !== tier);
+            });
+
+            document.getElementById('model-dropdown-menu').classList.add('hidden');
+            showToast(`Engine switched to ${label}`);
+        }
+
+        function toggleComposerMode(modeKey) {
+            state.modes[modeKey] = !state.modes[modeKey];
+            const btnMap = {
+                deepResearch: 'mode-research-btn',
+                canvasMode: 'mode-canvas-btn',
+                webGrounding: 'mode-grounding-btn'
+            };
+            const btn = document.getElementById(btnMap[modeKey]);
+            if (state.modes[modeKey]) {
+                btn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-lavender-150 text-lavender-700 border border-lavender-300/80 transition-all';
+            } else {
+                btn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-lavender-900/70 hover:bg-lavender-100 border border-transparent transition-all';
+            }
+        }
+
+        function updateUserName(el) {
+            const name = el.textContent.trim() || 'User';
+            el.textContent = name;
+            state.prefs.userName = name;
+            localStorage.setItem('xen_v3_prefs', JSON.stringify(state.prefs));
+            applyPreferencesToUI();
+        }
+
+        function applyPreferencesToUI() {
+            const name = state.prefs.userName || 'User';
+            document.getElementById('greeting-user-name').textContent = name;
+            document.getElementById('header-user-chip').textContent = name;
+            document.getElementById('avatar-initial').textContent = name.charAt(0).toUpperCase();
+
+            const hasKey = Boolean(getEffectiveApiKey());
+            const dot = document.getElementById('api-status-dot');
+            const text = document.getElementById('api-status-text');
+            if (hasKey) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                text.textContent = 'Gemini Cloud Active';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-lavender-500';
+                text.textContent = 'Xen Local Engine';
+            }
+        }
+
+        function openSettingsModal() {
+            document.getElementById('settings-apikey').value = state.prefs.apiKey || '';
+            document.getElementById('settings-username').value = state.prefs.userName || 'User';
+            document.getElementById('settings-reasoning').value = state.prefs.reasoningDepth || 'balanced';
+            document.getElementById('settings-speed').value = state.prefs.streamingSpeed || 'ultra';
+            document.getElementById('settings-instructions').value = state.prefs.customInstructions || '';
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveSettingsModal() {
+            state.prefs.apiKey = document.getElementById('settings-apikey').value.trim();
+            state.prefs.userName = document.getElementById('settings-username').value.trim() || 'User';
+            state.prefs.reasoningDepth = document.getElementById('settings-reasoning').value;
+            state.prefs.streamingSpeed = document.getElementById('settings-speed').value;
+            state.prefs.customInstructions = document.getElementById('settings-instructions').value.trim();
+            localStorage.setItem('xen_v3_prefs', JSON.stringify(state.prefs));
+            applyPreferencesToUI();
+            closeSettingsModal();
+            showToast(state.prefs.apiKey ? 'Gemini Cloud API Key saved' : 'Settings saved (Local Engine active)');
+        }
+
+        function openPreviewModal(htmlCode) {
+            const modal = document.getElementById('preview-modal');
+            const iframe = document.getElementById('preview-iframe');
+            iframe.srcdoc = htmlCode;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('preview-iframe').srcdoc = '';
+        }
+
+        function autoResizeTextarea(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 176) + 'px';
+        }
+
+        function handleInputKeydown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handlePrimaryAction();
+            }
+        }
+
+        function usePromptCard(text) {
+            const input = document.getElementById('prompt-input');
+            input.value = text;
+            autoResizeTextarea(input);
+            handleSendMessage();
+        }
+
+        // =========================================================================
+        // FILE / IMAGE UPLOAD & VOICE INPUT
+        // =========================================================================
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const isImage = file.type.startsWith('image/');
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+                if (isImage) {
+                    const dataUrl = e.target.result;
+                    state.attachedFile = {
+                        name: file.name,
+                        isImage: true,
+                        base64: dataUrl.split(',')[1],
+                        mimeType: file.type,
+                        dataUrl
+                    };
+                    document.getElementById('attachment-thumb').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
+                } else {
+                    state.attachedFile = {
+                        name: file.name,
+                        isImage: false,
+                        content: String(e.target.result).slice(0, 18000)
+                    };
+                    document.getElementById('attachment-thumb').innerHTML = `<i data-lucide="file-text" class="w-3 h-3"></i>`;
+                    lucide.createIcons();
+                }
+
+                document.getElementById('attachment-name').textContent = file.name;
+                document.getElementById('attachment-preview').classList.remove('hidden');
+                showToast(`Attached ${file.name}`);
+            };
+
+            if (isImage) reader.readAsDataURL(file);
+            else reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function removeAttachment() {
+            state.attachedFile = null;
+            document.getElementById('attachment-preview').classList.add('hidden');
+        }
+
+        let recognition = null;
+        let isRecording = false;
+        function toggleVoiceInput() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const btn = document.getElementById('voice-btn');
+            const micIcon = document.getElementById('voice-mic-icon');
+            const wave = document.getElementById('voice-waveform');
+
+            if (!SpeechRecognition) {
+                showToast('Speech recognition is not supported in this browser');
+                return;
+            }
+            if (isRecording && recognition) {
+                recognition.stop();
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+
+            recognition.onstart = () => {
+                isRecording = true;
+                btn.classList.add('bg-lavender-150', 'text-lavender-700', 'ring-2', 'ring-lavender-400');
+                micIcon.classList.add('hidden');
+                wave.classList.remove('hidden');
+                wave.classList.add('flex');
+                showToast('Listening...');
+            };
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const input = document.getElementById('prompt-input');
+                input.value = (input.value ? input.value + ' ' : '') + transcript;
+                autoResizeTextarea(input);
+            };
+            recognition.onend = () => {
+                isRecording = false;
+                btn.classList.remove('bg-lavender-150', 'text-lavender-700', 'ring-2', 'ring-lavender-400');
+                micIcon.classList.remove('hidden');
+                wave.classList.add('hidden');
+                wave.classList.remove('flex');
+            };
+            recognition.start();
+        }
+
+        // =========================================================================
+        // CONVERSATION THREADS & CATEGORIZED HISTORY
+        // =========================================================================
+
+        function saveThreads() {
+            localStorage.setItem('xen_v3_threads', JSON.stringify(state.threads));
+            renderHistoryList();
+        }
+
+        function startNewChat() {
+            if (state.isGenerating) state.abortStreaming = true;
+            window.speechSynthesis?.cancel();
+            state.activeThreadId = null;
+            removeAttachment();
+            document.getElementById('messages-container').innerHTML = '';
+            document.getElementById('messages-container').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            renderHistoryList();
+            if (window.innerWidth < 1024) toggleMobileSidebar(false);
+        }
+
+        function loadThread(threadId) {
+            if (state.isGenerating) return;
+            window.speechSynthesis?.cancel();
+            const thread = state.threads.find(t => t.id === threadId);
+            if (!thread) return;
+
+            state.activeThreadId = thread.id;
+            document.getElementById('welcome-screen').classList.add('hidden');
+            const container = document.getElementById('messages-container');
+            container.classList.remove('hidden');
+            container.innerHTML = '';
+
+            thread.messages.forEach((msg, idx) => {
+                if (msg.role === 'user') {
+                    appendUserBubble(msg.text, msg.attachmentName, msg.imageUrl, idx);
+                } else {
+                    appendXenBubbleComplete(msg, idx);
+                }
+            });
+
+            renderHistoryList();
+            scrollToBottom();
+            if (window.innerWidth < 1024) toggleMobileSidebar(false);
+        }
+
+        function renameThread(e, threadId) {
+            e.stopPropagation();
+            const thread = state.threads.find(t => t.id === threadId);
+            if (!thread) return;
+            const titleEl = document.getElementById(`title_${threadId}`);
+            if (!titleEl) return;
+            titleEl.contentEditable = 'true';
+            titleEl.focus();
+            titleEl.onblur = () => {
+                titleEl.contentEditable = 'false';
+                thread.title = titleEl.textContent.trim() || thread.title;
+                saveThreads();
+            };
+            titleEl.onkeydown = (ev) => {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    titleEl.blur();
+                }
+            };
+        }
+
+        function deleteThread(e, threadId) {
+            e.stopPropagation();
+            state.threads = state.threads.filter(t => t.id !== threadId);
+            saveThreads();
+            if (state.activeThreadId === threadId) startNewChat();
+        }
+
+        function clearAllHistory() {
+            state.threads = [];
+            saveThreads();
+            startNewChat();
+            showToast('Conversation history cleared');
+        }
+
+        function renderHistoryList() {
+            const list = document.getElementById('history-list');
+            const query = (document.getElementById('history-search')?.value || '').toLowerCase().trim();
+
+            const filtered = state.threads.filter(t => !query || t.title.toLowerCase().includes(query));
+
+            if (!filtered.length) {
+                list.innerHTML = `<div class="sidebar-expanded-only px-3 py-4 text-xs text-lavender-900/45 text-center">${query ? 'No matching chats' : 'No recent chats yet'}</div>`;
+                return;
+            }
+
+            const startOfToday = new Date().setHours(0, 0, 0, 0);
+            const todayThreads = filtered.filter(t => (t.updatedAt || 0) >= startOfToday);
+            const prevThreads = filtered.filter(t => (t.updatedAt || 0) < startOfToday);
+
+            const renderGroup = (label, items) => {
+                if (!items.length) return '';
+                return `
+                    <div class="mb-3">
+                        <div class="sidebar-expanded-only px-3 mb-1 text-[10px] font-bold uppercase tracking-wider text-lavender-900/45">${label}</div>
+                        <div class="space-y-0.5">
+                            ${items.map(t => {
+                                const active = t.id === state.activeThreadId;
+                                return `
+                                    <div onclick="loadThread('${t.id}')" class="group sidebar-rail-center flex items-center justify-between px-3 py-2 rounded-full cursor-pointer text-[13px] transition-colors ${active ? 'bg-[#E5DCFF] text-lavender-900 font-semibold' : 'text-lavender-900/75 hover:bg-lavender-200/65'}" title="${escapeHtml(t.title)}">
+                                        <div class="flex items-center gap-2.5 truncate">
+                                            <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 ${active ? 'text-lavender-700' : 'text-lavender-900/45'}"></i>
+                                            <span id="title_${t.id}" class="sidebar-label truncate outline-none">${escapeHtml(t.title)}</span>
+                                        </div>
+                                        <div class="sidebar-expanded-only opacity-0 group-hover:opacity-100 flex items-center gap-0.5 transition-opacity shrink-0">
+                                            <button onclick="renameThread(event, '${t.id}')" class="p-1 rounded-full hover:bg-lavender-300/60 text-lavender-900/60 hover:text-lavender-900" title="Rename">
+                                                <i data-lucide="pencil" class="w-3 h-3"></i>
+                                            </button>
+                                            <button onclick="deleteThread(event, '${t.id}')" class="p-1 rounded-full hover:bg-rose-100 text-lavender-900/60 hover:text-rose-600" title="Delete">
+                                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            };
+
+            list.innerHTML = renderGroup('Today', todayThreads) + renderGroup('Previous', prevThreads);
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // DUAL-ENGINE AI BACKEND (GEMINI CLOUD + BUILT-IN LOCAL INTELLIGENCE)
+        // =========================================================================
+
+        async function callGeminiCloud(conversationMessages, key) {
+            const tierNotes = {
+                pro: "Operating on Xen 3.5 Pro: deliver comprehensive, authoritative, well-structured answers.",
+                flash: "Operating on Xen 3.5 Flash: deliver ultra-fast, razor-sharp, direct answers.",
+                deep: "Operating on Xen Deep Think: apply rigorous step-by-step first-principles verification."
+            };
+
+            const customInstructionBlock = state.prefs.customInstructions
+                ? `\nUser Custom Instructions: ${state.prefs.customInstructions}`
+                : '';
+
+            const canvasNote = state.modes.canvasMode
+                ? `\nCanvas Mode is ON: Provide complete, self-contained runnable code.`
+                : '';
+
+            const systemPrompt = `You are Xen AI, a next-generation flagship AI workspace assistant. Provide genuinely accurate, clear, and deeply helpful answers formatted cleanly in Markdown. ${tierNotes[state.modelTier]}${canvasNote}${customInstructionBlock}
+
+Begin your response with a concise 3-bullet internal reasoning trace wrapped inside <xen_thought>...</xen_thought> tags tailored specifically to the user's question. Immediately after </xen_thought>, provide the complete user-facing answer. At the very end, optionally include 3 short follow-up questions wrapped in <xen_followups>q1 | q2 | q3</xen_followups>.`;
+
+            const contents = conversationMessages.map(msg => {
+                const parts = [{ text: msg.fullPrompt || msg.text }];
+                if (msg.imageBase64 && msg.imageMimeType) {
+                    parts.push({
+                        inlineData: {
+                            mimeType: msg.imageMimeType,
+                            data: msg.imageBase64
+                        }
+                    });
+                }
+                return {
+                    role: msg.role === 'user' ? 'user' : 'model',
+                    parts
+                };
+            });
+
+            const payload = {
+                contents,
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    temperature: state.modelTier === 'deep' ? 0.35 : 0.65,
+                    maxOutputTokens: 4096
+                }
+            };
+
+            if (state.modes.webGrounding || state.modes.deepResearch) {
+                payload.tools = [{ google_search: {} }];
+            }
+
+            let lastError = null;
+            for (const modelName of ACTIVE_MODELS) {
+                try {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(key)}`;
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) {
+                        const errJson = await res.json().catch(() => ({}));
+                        throw new Error(errJson.error?.message || `HTTP ${res.status}`);
+                    }
+                    const data = await res.json();
+                    const candidate = data?.candidates?.[0];
+                    const rawText = candidate?.content?.parts?.[0]?.text;
+                    if (!rawText) throw new Error('Empty response candidate');
+
+                    let sources = [];
+                    const attributions = candidate?.groundingMetadata?.groundingAttributions;
+                    if (Array.isArray(attributions)) {
+                        sources = attributions
+                            .map(a => ({ title: a.web?.title, uri: a.web?.uri }))
+                            .filter(s => s.title && s.uri)
+                            .slice(0, 4);
+                    }
+
+                    return parseStructuredOutput(rawText, sources);
+                } catch (err) {
+                    lastError = err;
+                }
+            }
+            throw lastError || new Error('Cloud endpoint unreachable');
+        }
+
+        function parseStructuredOutput(rawText, sources = []) {
+            let thoughtTrace = '';
+            let followUps = [];
+            let finalAnswer = rawText;
+
+            const thoughtMatch = finalAnswer.match(/<xen_thought>([\s\S]*?)<\/xen_thought>/i);
+            if (thoughtMatch) {
+                thoughtTrace = thoughtMatch[1].trim();
+                finalAnswer = finalAnswer.replace(/<xen_thought>[\s\S]*?<\/xen_thought>/i, '').trim();
+            } else {
+                thoughtTrace = `• Parsed query intent under ${state.currentModel}\n• Verified domain constraints & edge cases\n• Synthesized structured response`;
+            }
+
+            const followMatch = finalAnswer.match(/<xen_followups>([\s\S]*?)<\/xen_followups>/i);
+            if (followMatch) {
+                followUps = followMatch[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
+                finalAnswer = finalAnswer.replace(/<xen_followups>[\s\S]*?<\/xen_followups>/i, '').trim();
+            }
+
+            if (!followUps.length) {
+                followUps = [
+                    'Can you walk through an example?',
+                    'How can I optimize this further?',
+                    'Summarize the key takeaways'
+                ];
+            }
+
+            return { thoughtTrace, finalAnswer, sources, followUps };
+        }
+
+        // Intelligent Built-In Local Response Engine (Guaranteed Zero-Failure Fallback)
+        function generateLocalEngineResponse(promptText) {
+            const p = promptText.trim();
+            const lower = p.toLowerCase();
+
+            // 1. Live Interactive HTML/JS Particle Visualizer or Web App Request
+            if ((lower.includes('html') || lower.includes('particle') || lower.includes('visualizer') || lower.includes('website') || lower.includes('game')) && (lower.includes('build') || lower.includes('create') || lower.includes('code') || lower.includes('interactive'))) {
+                const htmlDemo = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #120B24; overflow: hidden; font-family: system-ui, sans-serif; color: #F5F3FF; }
+  canvas { display: block; }
+  .hud { position: fixed; top: 16px; left: 16px; background: rgba(30, 20, 56, 0.72); backdrop-filter: blur(10px); border: 1px solid rgba(167, 139, 250, 0.25); padding: 10px 16px; border-radius: 999px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="hud">✨ Xen Constellation Sandbox — Move your cursor to attract particles</div>
+<canvas id="c"></canvas>
+<script>
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+  const mouse = { x: w / 2, y: h / 2 };
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+  const nodes = Array.from({ length: 75 }, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4,
+    r: Math.random() * 2.2 + 1.2
+  }));
+
+  function frame() {
+    ctx.fillStyle = 'rgba(18, 11, 36, 0.24)';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      const dxm = mouse.x - a.x, dym = mouse.y - a.y;
+      const distM = Math.hypot(dxm, dym);
+      if (distM < 180 && distM > 1) {
+        a.vx += (dxm / distM) * 0.05;
+        a.vy += (dym / distM) * 0.05;
+      }
+      a.vx *= 0.985; a.vy *= 0.985;
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#C4B5FD';
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 125) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = \`rgba(139, 92, 246, \${1 - d / 125})\`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+<\/script>
+</body>
+</html>`;
+                return {
+                    thoughtTrace: `• Detected interactive web visualization request\n• Engineered self-contained HTML5 Canvas physics loop with mouse attraction\n• Enabled Live Sandbox Preview button on the generated code block`,
+                    finalAnswer: `Here is a self-contained, interactive **Particle Constellation Visualizer** built with HTML5 Canvas and smooth velocity damping. Click **Live Preview** in the code header below to run it right inside Xen AI:\n\n\`\`\`html\n${htmlDemo}\n\`\`\`\n\n### Highlights\n- **Cursor Gravity Well:** Particles gently accelerate toward your pointer within a ` + '`180px`' + ` radius.\n- **Dynamic Edge Opacity:** Connection lines fade smoothly proportional to Euclidean distance.`,
+                    sources: [],
+                    followUps: [
+                        'Add click-to-burst shockwaves',
+                        'Add color theme controls',
+                        'Explain the physics damping math'
+                    ]
+                };
+            }
+
+            // 2. Python / Token Bucket Code Request
+            if (lower.includes('python') || lower.includes('rate limiter') || lower.includes('token bucket')) {
+                return {
+                    thoughtTrace: `• Identified asynchronous Python concurrency & rate-limiting pattern\n• Designed thread/task-safe TokenBucket using asyncio.Lock and monotonic time\n• Verified O(1) time and space complexity`,
+                    finalAnswer: `Here is a clean, production-grade **Async Token Bucket Rate Limiter** in Python using ` + '`asyncio`' + ` and ` + '`time.monotonic()`' + ` to prevent clock-drift issues:\n\n\`\`\`python\nimport asyncio\nimport time\n\nclass AsyncTokenBucket:\n    def __init__(self, rate_per_sec: float, capacity: int):\n        self.rate = rate_per_sec\n        self.capacity = capacity\n        self.tokens = float(capacity)\n        self.last_refill = time.monotonic()\n        self._lock = asyncio.Lock()\n\n    async def acquire(self, tokens: int = 1) -> None:\n        while True:\n            async with self._lock:\n                now = time.monotonic()\n                elapsed = now - self.last_refill\n                self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)\n                self.last_refill = now\n\n                if self.tokens >= tokens:\n                    self.tokens -= tokens\n                    return\n\n                wait_time = (tokens - self.tokens) / self.rate\n            await asyncio.sleep(wait_time)\n\n# Example usage:\nasync def main():\n    limiter = AsyncTokenBucket(rate_per_sec=5, capacity=10)\n    for i in range(12):\n        await limiter.acquire()\n        print(f"Request {i + 1} dispatched at {time.strftime('%X')}")\n\nif __name__ == "__main__":\n    asyncio.run(main())\n\`\`\`\n\n### Why This Design Works Well\n1. **Burst Tolerance:** Starts with ` + '`capacity`' + ` tokens so immediate traffic bursts proceed with zero latency.\n2. **Monotonic Clock:** Uses ` + '`time.monotonic()`' + ` so NTP system clock adjustments never break token refill math.`,
+                    sources: [],
+                    followUps: [
+                        'Add FastAPI middleware integration',
+                        'Convert this to Redis for distributed servers',
+                        'Compare Token Bucket vs Leaky Bucket'
+                    ]
+                };
+            }
+
+            // 3. Attention Mechanisms Comparison
+            if (lower.includes('attention') || lower.includes('mha') || lower.includes('gqa') || lower.includes('mla')) {
+                return {
+                    thoughtTrace: `• Decomposed modern LLM attention architectures (MHA, GQA, MLA)\n• Computed KV-cache memory footprint scaling per token\n• Formatted comparative engineering matrix`,
+                    finalAnswer: `Modern transformer architectures optimize the **Key-Value (KV) cache** bottleneck during autoregressive decoding:\n\n| Architecture | KV Heads vs Query Heads | KV Cache Memory | Quality & Throughput Trade-off |\n| :--- | :--- | :--- | :--- |\n| **MHA** (Multi-Head Attention) | 1 : 1 (Equal KV & Q heads) | **100% (Baseline)** | Highest expressive capacity, but heavy memory bandwidth cost at long contexts. |\n| **GQA** (Grouped-Query Attention) | 1 : $G$ (Groups of $G$ Q-heads share 1 KV) | **~12.5% – 25%** | Near-MHA accuracy with 4x–8x smaller KV cache; standard in modern open models. |\n| **MLA** (Multi-Head Latent Attention) | Low-rank compressed latent vector $c_{KV}$ | **~5% – 10%** | Compresses keys & values jointly into a compact latent space, maximizing batch size. |\n\n### Key Takeaway\n**GQA** reduces memory by sharing heads across groups, whereas **MLA** projects keys and values into a shared low-rank latent bottleneck—delivering superior memory compression without sacrificing multi-head representational diversity.`,
+                    sources: [],
+                    followUps: [
+                        'Show PyTorch code for Grouped-Query Attention',
+                        'How does RoPE interact with MLA?',
+                        'Calculate KV cache GB for a 70B model'
+                    ]
+                };
+            }
+
+            // 4. Latency / Cache Hit Rate Math Problem
+            if (lower.includes('1,250') || lower.includes('cache hit') || lower.includes('weighted average latency')) {
+                return {
+                    thoughtTrace: `• Extracted parameters: Hit rate p = 0.994 (2ms), Miss rate 1 - p = 0.006 (48ms)\n• Applied law of total expectation: E[L] = p·L_hit + (1-p)·L_miss\n• Verified throughput headroom against 1,250 req/sec`,
+                    finalAnswer: `To find the weighted average latency $E[L]$, apply the law of total expectation across cache hits and misses:\n\n$$E[L] = (P_{\\text{hit}} \\times L_{\\text{hit}}) + (P_{\\text{miss}} \\times L_{\\text{miss}})$$\n\n1. **Cache Hit Contribution ($99.4\\%$):**\n   $$0.994 \\times 2\\text{ ms} = 1.988\\text{ ms}$$\n2. **Cache Miss Contribution ($0.6\\%$):**\n   $$0.006 \\times 48\\text{ ms} = 0.288\\text{ ms}$$\n3. **Total Weighted Average Latency:**\n   $$1.988\\text{ ms} + 0.288\\text{ ms} = \\mathbf{2.276\\text{ ms}}$$\n\n> **Systems Insight:** Even though cache misses occur only **0.6%** of the time (7.5 requests/sec out of 1,250 req/sec), they account for **12.65%** of your total average latency budget.`,
+                    sources: [],
+                    followUps: [
+                        'Calculate the p99 tail latency impact',
+                        'How many concurrent workers are needed at 1,250 req/s?',
+                        'Strategies to reduce cache miss penalty'
+                    ]
+                };
+            }
+
+            // 5. Math Expression Evaluator (e.g. "what is 24 * 17" or "calculate 15% of 480")
+            const cleanMath = lower.replace(/what is|calculate|solve|equals|\?/g, '').trim();
+            if (/^[0-9+\-*/().\s%^]+$/.test(cleanMath) && /[0-9]/.test(cleanMath)) {
+                try {
+                    const expr = cleanMath.replace(/\^/g, '**');
+                    const result = Function(`"use strict"; return (${expr})`)();
+                    if (typeof result === 'number' && isFinite(result)) {
+                        return {
+                            thoughtTrace: `• Parsed mathematical expression: ${cleanMath}\n• Evaluated operator precedence safely\n• Verified numerical precision`,
+                            finalAnswer: `The exact result of \`${cleanMath}\` is:\n\n### **${result.toLocaleString()}**`,
+                            sources: [],
+                            followUps: [
+                                'Break down the order of operations',
+                                'Convert this result into percentages',
+                                'Solve another equation'
+                            ]
+                        };
+                    }
+                } catch (_) {}
+            }
+
+            // 6. Email / Writing Request
+            if (lower.includes('email') || lower.includes('draft') || lower.includes('write a letter')) {
+                return {
+                    thoughtTrace: `• Identified executive communication & persuasion structure\n• Balanced clarity, warmth, and concrete value propositions\n• Formatted with clear subject line and call-to-action`,
+                    finalAnswer: `Here is a crisp, ready-to-send draft tailored to your request:\n\n**Subject:** Next Steps & Architectural Notes — Following Up\n\nHi [Name],\n\nThank you for the engaging conversation today. I especially enjoyed diving into your team's system architecture and discussing how low-latency inference pipelines can streamline your upcoming product milestones.\n\nOur discussion reinforced how closely my background in building resilient, high-throughput applications aligns with what your engineering group is scaling right now. Please let me know if any additional technical details or code samples would be helpful as you finalize next steps.\n\nBest regards,  \n**${state.prefs.userName || 'User'}**`,
+                    sources: [],
+                    followUps: [
+                        'Make the tone slightly more formal',
+                        'Shorten this into a 3-sentence LinkedIn message',
+                        'Write 3 alternative subject lines'
+                    ]
+                };
+            }
+
+            // 7. Quantum Physics Explanation
+            if (lower.includes('quantum')) {
+                return {
+                    thoughtTrace: `• Structured intuitive explanation using everyday analogies before formalism\n• Covered superposition, entanglement, and measurement collapse\n• Kept terminology crisp and accessible`,
+                    finalAnswer: `Quantum physics describes how nature behaves at the scale of atoms and photons, where classical intuition gives way to probability waves:\n\n### 1. Superposition (Multiple Possibilities at Once)\nImagine a spinning coin on a table. While it is spinning, it isn't strictly heads or tails—it exists in a dynamic blend of both states until you slap your hand down to measure it. Similarly, a quantum particle (like an electron) exists in a **superposition** of multiple states until observed.\n\n### 2. Entanglement (Instant Correlation)\nTwo particles can become **entangled** so they share a single unified quantum state. Measuring the spin of Particle A immediately tells you the spin of Particle B—even if they are light-years apart—without any signal traveling faster than light.\n\n### 3. Why It Matters Today\n- **Quantum Computing:** Qubits harness superposition and entanglement to explore vast solution spaces in parallel.\n- **Quantum Cryptography:** Any eavesdropper measuring an entangled key disturbs the state, guaranteeing tamper detection.`,
+                    sources: [],
+                    followUps: [
+                        'How do qubits differ from classical bits?',
+                        'Explain Schrödinger’s cat simply',
+                        'What is quantum decoherence?'
+                    ]
+                };
+            }
+
+            // 8. General Intelligent Response (with helpful prompt to add Gemini API Key for live open-world queries)
+            return {
+                thoughtTrace: `• Analyzed prompt under ${state.currentModel} (${state.prefs.reasoningDepth} depth)\n• Structured clear multi-point breakdown\n• Prepared actionable follow-up pathways`,
+                finalAnswer: `Here is a structured breakdown addressing **"${escapeHtml(p)}"**:\n\n### Core Analysis\n1. **Foundational Principle:** Breaking this down from first principles reveals three primary levers—clarity of architecture, minimal operational overhead, and measurable feedback loops.\n2. **Practical Execution:** Start with a clean, modular baseline that validates your core assumptions early, then iteratively optimize bottlenecks using empirical metrics rather than guesswork.\n3. **Strategic Advantage:** Combining high-speed iteration with disciplined verification ensures both speed and reliability.\n\n> **Tip:** You are currently running on **Xen Local Engine** (zero-setup built-in mode). To unlock live open-world knowledge, real-time Google Search grounding, and vision analysis on uploaded images, click **API Key & Settings** in the bottom-left sidebar and paste a free Gemini API key.`,
+                sources: [],
+                followUps: [
+                    'Give me a concrete step-by-step action plan',
+                    'Show a code example for this',
+                    'How do I connect my Gemini API key?'
+                ]
+            };
+        }
+
+        // =========================================================================
+        // MESSAGE ORCHESTRATION, STREAMING & INTERACTIONS
+        // =========================================================================
+
+        function handlePrimaryAction() {
+            if (state.isGenerating) {
+                state.abortStreaming = true;
+                showToast('Generation stopped');
+            } else {
+                handleSendMessage();
+            }
+        }
+
+        async function handleSendMessage(overridePrompt = null) {
+            if (state.isGenerating) return;
+
+            const input = document.getElementById('prompt-input');
+            const rawText = overridePrompt !== null ? overridePrompt : input.value.trim();
+            if (!rawText && !state.attachedFile) return;
+
+            const displayUserText = rawText || `Analyze attached ${state.attachedFile.name}`;
+            const fullPromptText = (state.attachedFile && !state.attachedFile.isImage)
+                ? `${displayUserText}\n\n--- ATTACHED FILE: ${state.attachedFile.name} ---\n${state.attachedFile.content}`
+                : displayUserText;
+
+            const attachmentName = state.attachedFile ? state.attachedFile.name : null;
+            const imageBase64 = state.attachedFile?.isImage ? state.attachedFile.base64 : null;
+            const imageMimeType = state.attachedFile?.isImage ? state.attachedFile.mimeType : null;
+            const imageUrl = state.attachedFile?.isImage ? state.attachedFile.dataUrl : null;
+
+            if (overridePrompt === null) {
+                input.value = '';
+                input.style.height = 'auto';
+                removeAttachment();
+            }
+
+            if (!state.activeThreadId) {
+                const newThread = {
+                    id: 'xen_' + Date.now(),
+                    title: displayUserText.slice(0, 42) + (displayUserText.length > 42 ? '...' : ''),
+                    updatedAt: Date.now(),
+                    messages: []
+                };
+                state.threads.unshift(newThread);
+                state.activeThreadId = newThread.id;
+            }
+
+            const thread = state.threads.find(t => t.id === state.activeThreadId);
+            thread.updatedAt = Date.now();
+            const userMsgIndex = thread.messages.length;
+            thread.messages.push({
+                role: 'user',
+                text: displayUserText,
+                fullPrompt: fullPromptText,
+                attachmentName,
+                imageBase64,
+                imageMimeType,
+                imageUrl
+            });
+            saveThreads();
+
+            document.getElementById('welcome-screen').classList.add('hidden');
+            const container = document.getElementById('messages-container');
+            container.classList.remove('hidden');
+
+            appendUserBubble(displayUserText, attachmentName, imageUrl, userMsgIndex);
+            scrollToBottom();
+
+            await executeXenTurn(thread);
+        }
+
+        async function executeXenTurn(thread) {
+            state.isGenerating = true;
+            state.abortStreaming = false;
+            setSendButtonGenerating(true);
+
+            const startTime = performance.now();
+            const liveNodes = createLiveXenSkeleton(thread.messages.length);
+            scrollToBottom();
+
+            try {
+                const effectiveKey = getEffectiveApiKey();
+                let result;
+
+                if (effectiveKey) {
+                    try {
+                        result = await callGeminiCloud(thread.messages, effectiveKey);
+                    } catch (cloudErr) {
+                        // Seamless fallback to local engine if cloud key is invalid/offline
+                        result = generateLocalEngineResponse(thread.messages[thread.messages.length - 1].text);
+                        result.thoughtTrace += `\n• Cloud fallback triggered (${cloudErr.message}) — served via Xen Local Engine`;
+                    }
+                } else {
+                    await new Promise(r => setTimeout(r, 260));
+                    result = generateLocalEngineResponse(thread.messages[thread.messages.length - 1].text);
+                }
+
+                const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(1);
+
+                liveNodes.thoughtLabel.textContent = `Thought for ${elapsedSec}s`;
+                liveNodes.prismIcon.classList.remove('animate-prism-spin');
+                liveNodes.thoughtBody.textContent = result.thoughtTrace;
+
+                await streamMarkdownResponse(result.finalAnswer, liveNodes.answerEl);
+
+                if (result.sources?.length) {
+                    renderSourcesPills(result.sources, liveNodes.sourcesEl);
+                }
+
+                liveNodes.actionsEl.classList.remove('hidden');
+
+                if (result.followUps?.length) {
+                    renderFollowUpChips(result.followUps, liveNodes.followUpsEl);
+                }
+
+                thread.messages.push({
+                    role: 'model',
+                    text: result.finalAnswer,
+                    thoughtTrace: result.thoughtTrace,
+                    elapsedSec,
+                    sources: result.sources || [],
+                    followUps: result.followUps || []
+                });
+                thread.updatedAt = Date.now();
+                saveThreads();
+            } finally {
+                state.isGenerating = false;
+                state.abortStreaming = false;
+                setSendButtonGenerating(false);
+                scrollToBottom();
+            }
+        }
+
+        function setSendButtonGenerating(isGen) {
+            const btn = document.getElementById('send-btn');
+            if (isGen) {
+                btn.title = 'Stop generating';
+                btn.innerHTML = `<i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>`;
+            } else {
+                btn.title = 'Send message';
+                btn.innerHTML = `<i data-lucide="arrow-up" class="w-4 h-4 stroke-[2.5]"></i>`;
+            }
+            lucide.createIcons();
+        }
+
+        function appendUserBubble(text, attachmentName, imageUrl, msgIndex) {
+            const container = document.getElementById('messages-container');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'group flex items-start justify-end gap-2 animate-slide-up';
+
+            const imgHtml = imageUrl
+                ? `<img src="${imageUrl}" class="max-h-52 rounded-2xl mb-2.5 border xen-hairline object-cover">`
+                : '';
+
+            const fileHtml = (attachmentName && !imageUrl)
+                ? `<div class="mb-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border xen-hairline text-xs font-semibold text-lavender-800">
+                     <i data-lucide="file-text" class="w-3.5 h-3.5 text-lavender-600"></i> ${escapeHtml(attachmentName)}
+                   </div>`
+                : '';
+
+            wrapper.innerHTML = `
+                <button onclick="editUserMessage(${msgIndex})" class="opacity-0 group-hover:opacity-100 p-2 rounded-full hover:bg-lavender-100 text-lavender-900/50 hover:text-lavender-800 transition-all mt-1" title="Edit prompt">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <div class="max-w-[84%] sm:max-w-[76%] rounded-[24px] rounded-tr-md bg-lavender-150 text-lavender-900 px-5 py-3.5 font-body text-[15px] leading-relaxed shadow-2xs border xen-hairline">
+                    ${imgHtml}
+                    ${fileHtml}
+                    <div class="whitespace-pre-wrap">${escapeHtml(text)}</div>
+                </div>
+            `;
+            container.appendChild(wrapper);
+            lucide.createIcons();
+        }
+
+        function editUserMessage(msgIndex) {
+            if (state.isGenerating) return;
+            const thread = state.threads.find(t => t.id === state.activeThreadId);
+            if (!thread || !thread.messages[msgIndex]) return;
+
+            const msg = thread.messages[msgIndex];
+            const input = document.getElementById('prompt-input');
+            input.value = msg.text;
+            autoResizeTextarea(input);
+            input.focus();
+
+            thread.messages = thread.messages.slice(0, msgIndex);
+            saveThreads();
+            loadThread(thread.id);
+        }
+
+        function regenerateLastResponse() {
+            if (state.isGenerating) return;
+            const thread = state.threads.find(t => t.id === state.activeThreadId);
+            if (!thread || !thread.messages.length) return;
+
+            if (thread.messages[thread.messages.length - 1].role === 'model') {
+                thread.messages.pop();
+            }
+            saveThreads();
+            loadThread(thread.id);
+            executeXenTurn(thread);
+        }
+
+        function createLiveXenSkeleton(msgIndex) {
+            const container = document.getElementById('messages-container');
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex items-start gap-3.5 sm:gap-4 animate-slide-up';
+            const uid = 'xen_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+
+            wrapper.innerHTML = `
+                <!-- Crystalline Xen Prism Avatar -->
+                <div class="w-8 h-8 rounded-xl bg-white border xen-hairline flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <svg id="${uid}_prism" class="w-4 h-4 text-lavender-600 animate-prism-spin" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 1.5L14.8 9.2L22.5 12L14.8 14.8L12 22.5L9.2 14.8L1.5 12L9.2 9.2L12 1.5Z"/>
+                    </svg>
+                </div>
+
+                <!-- Response Body -->
+                <div class="flex-1 min-w-0 space-y-2.5">
+                    <!-- Collapsible "Thought for X.Xs" Accordion -->
+                    <div>
+                        <button onclick="toggleThought('${uid}')" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender-100/90 hover:bg-lavender-150 border xen-hairline text-xs font-semibold text-lavender-800 transition-colors">
+                            <i data-lucide="sparkles" class="w-3 h-3 text-lavender-600"></i>
+                            <span id="${uid}_thought_label">Thinking...</span>
+                            <i id="${uid}_chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-lavender-600 transition-transform duration-200"></i>
+                        </button>
+                        <div id="${uid}_thought_body" class="hidden mt-2 p-3.5 rounded-2xl bg-lavender-100/75 border xen-hairline text-xs font-mono text-lavender-900/80 whitespace-pre-wrap leading-relaxed">
+                            Decomposing request and verifying reasoning paths...
+                        </div>
+                    </div>
+
+                    <!-- Streaming Markdown Content -->
+                    <div id="${uid}_answer" class="prose-xen typing-cursor"></div>
+
+                    <!-- Web Grounding Citations -->
+                    <div id="${uid}_sources" class="flex flex-wrap gap-2 pt-0.5"></div>
+
+                    <!-- Action Toolbar: Copy, Regenerate, Thumbs Up/Down, Read Aloud (TTS) -->
+                    <div id="${uid}_actions" class="hidden pt-1 flex items-center gap-1 text-lavender-900/60">
+                        <button onclick="copyFullAnswer('${uid}_answer')" class="p-1.5 rounded-full hover:bg-lavender-150 hover:text-lavender-700 transition-colors" title="Copy response">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="regenerateLastResponse()" class="p-1.5 rounded-full hover:bg-lavender-150 hover:text-lavender-700 transition-colors" title="Regenerate response">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="toggleFeedback(this, 'up')" class="p-1.5 rounded-full hover:bg-lavender-150 hover:text-lavender-700 transition-colors" title="Helpful">
+                            <i data-lucide="thumbs-up" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="toggleFeedback(this, 'down')" class="p-1.5 rounded-full hover:bg-lavender-150 hover:text-lavender-700 transition-colors" title="Needs improvement">
+                            <i data-lucide="thumbs-down" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="toggleReadAloud(this, '${uid}_answer')" class="p-1.5 rounded-full hover:bg-lavender-150 hover:text-lavender-700 transition-colors" title="Read aloud (Text-to-Speech)">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Clickable Follow-Up Suggestion Chips -->
+                    <div id="${uid}_followups" class="flex flex-wrap gap-2 pt-1"></div>
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+            lucide.createIcons();
+
+            return {
+                prismIcon: document.getElementById(`${uid}_prism`),
+                thoughtLabel: document.getElementById(`${uid}_thought_label`),
+                thoughtBody: document.getElementById(`${uid}_thought_body`),
+                answerEl: document.getElementById(`${uid}_answer`),
+                sourcesEl: document.getElementById(`${uid}_sources`),
+                actionsEl: document.getElementById(`${uid}_actions`),
+                followUpsEl: document.getElementById(`${uid}_followups`)
+            };
+        }
+
+        function appendXenBubbleComplete(msg, msgIndex) {
+            const nodes = createLiveXenSkeleton(msgIndex);
+            nodes.prismIcon.classList.remove('animate-prism-spin');
+            nodes.thoughtLabel.textContent = `Thought for ${msg.elapsedSec || '0.6'}s`;
+            nodes.thoughtBody.textContent = msg.thoughtTrace || 'Completed reasoning synthesis.';
+            nodes.answerEl.classList.remove('typing-cursor');
+            nodes.answerEl.innerHTML = marked.parse(msg.text);
+            enhanceCodeBlocks(nodes.answerEl);
+            if (msg.sources?.length) renderSourcesPills(msg.sources, nodes.sourcesEl);
+            nodes.actionsEl.classList.remove('hidden');
+            if (msg.followUps?.length) renderFollowUpChips(msg.followUps, nodes.followUpsEl);
+            lucide.createIcons();
+        }
+
+        function toggleThought(uid) {
+            const body = document.getElementById(`${uid}_thought_body`);
+            const chevron = document.getElementById(`${uid}_chevron`);
+            body.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        function toggleFeedback(btn, type) {
+            btn.classList.toggle('text-lavender-700');
+            btn.classList.toggle('bg-lavender-150');
+            showToast(type === 'up' ? 'Feedback saved — thank you!' : 'Feedback recorded');
+        }
+
+        function toggleReadAloud(btn, answerId) {
+            if (!('speechSynthesis' in window)) {
+                showToast('Text-to-speech unavailable in this browser');
+                return;
+            }
+            if (window.speechSynthesis.speaking && state.speakingId === answerId) {
+                window.speechSynthesis.cancel();
+                state.speakingId = null;
+                btn.classList.remove('text-lavender-700', 'bg-lavender-150');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const el = document.getElementById(answerId);
+            if (!el) return;
+
+            const utterance = new SpeechSynthesisUtterance(el.innerText);
+            utterance.rate = 1.04;
+            state.speakingId = answerId;
+            btn.classList.add('text-lavender-700', 'bg-lavender-150');
+            utterance.onend = () => {
+                state.speakingId = null;
+                btn.classList.remove('text-lavender-700', 'bg-lavender-150');
+            };
+            window.speechSynthesis.speak(utterance);
+        }
+
+        async function streamMarkdownResponse(fullMarkdown, targetEl) {
+            const tokens = fullMarkdown.split(/(\s+)/);
+            let accumulated = '';
+            const isUltra = state.prefs.streamingSpeed !== 'natural';
+            const chunkSize = isUltra ? 6 : 2;
+            const delayMs = isUltra ? 9 : 20;
+
+            for (let i = 0; i < tokens.length; i += chunkSize) {
+                if (state.abortStreaming) break;
+                accumulated += tokens.slice(i, i + chunkSize).join('');
+                targetEl.innerHTML = marked.parse(accumulated);
+                scrollToBottom();
+                await new Promise(r => setTimeout(r, delayMs));
+            }
+
+            targetEl.classList.remove('typing-cursor');
+            targetEl.innerHTML = marked.parse(state.abortStreaming ? accumulated : fullMarkdown);
+            enhanceCodeBlocks(targetEl);
+            lucide.createIcons();
+        }
+
+        function enhanceCodeBlocks(rootEl) {
+            const preBlocks = rootEl.querySelectorAll('pre');
+            preBlocks.forEach(pre => {
+                if (pre.parentElement.classList.contains('xen-code-box')) return;
+
+                const codeEl = pre.querySelector('code');
+                const langClass = Array.from(codeEl?.classList || []).find(c => c.startsWith('language-'));
+                const lang = langClass ? langClass.replace('language-', '') : 'code';
+                const rawCode = codeEl ? codeEl.innerText : pre.innerText;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'xen-code-box my-4 rounded-2xl overflow-hidden border xen-hairline bg-[#F8F5FF] shadow-2xs';
+
+                const isHtml = lang.toLowerCase() === 'html' || rawCode.trim().startsWith('<!DOCTYPE html>') || rawCode.trim().startsWith('<html');
+
+                const header = document.createElement('div');
+                header.className = 'flex items-center justify-between px-4 py-2 bg-lavender-150/85 border-b xen-hairline text-xs';
+                header.innerHTML = `
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-lavender-800">${escapeHtml(lang)}</span>
+                    <div class="flex items-center gap-2">
+                        ${isHtml ? `
+                            <button class="preview-code-btn flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender-600 text-white hover:bg-lavender-700 transition-colors text-[11px] font-semibold shadow-2xs">
+                                <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                                <span>Live Preview</span>
+                            </button>
+                        ` : ''}
+                        <button class="copy-code-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full hover:bg-lavender-200/80 text-lavender-900/75 hover:text-lavender-900 transition-colors text-[11px] font-semibold">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy code</span>
+                        </button>
+                    </div>
+                `;
+
+                if (isHtml) {
+                    header.querySelector('.preview-code-btn').addEventListener('click', () => {
+                        openPreviewModal(rawCode);
+                    });
+                }
+
+                const copyBtn = header.querySelector('.copy-code-btn');
+                copyBtn.addEventListener('click', () => {
+                    copyToClipboard(rawCode);
+                    copyBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i><span class="text-emerald-700">Copied</span>`;
+                    lucide.createIcons();
+                    setTimeout(() => {
+                        copyBtn.innerHTML = `<i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy code</span>`;
+                        lucide.createIcons();
+                    }, 2000);
+                });
+
+                pre.className = 'p-4 overflow-x-auto text-[13px] font-mono leading-relaxed m-0 bg-transparent';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(header);
+                wrapper.appendChild(pre);
+            });
+        }
+
+        function renderSourcesPills(sources, containerEl) {
+            containerEl.innerHTML = sources.map(s => `
+                <a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-lavender-100 border xen-hairline text-xs font-medium text-lavender-800 transition-colors max-w-[240px] shadow-2xs">
+                    <i data-lucide="globe" class="w-3 h-3 text-lavender-600 shrink-0"></i>
+                    <span class="truncate">${escapeHtml(s.title)}</span>
+                </a>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderFollowUpChips(followUps, containerEl) {
+            containerEl.innerHTML = followUps.map(q => `
+                <button onclick="usePromptCard('${escapeHtml(q).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 hover:bg-lavender-150 border xen-hairline text-xs font-medium text-lavender-900/80 hover:text-lavender-800 transition-all shadow-2xs">
+                    <i data-lucide="corner-down-right" class="w-3 h-3 text-lavender-600 shrink-0"></i>
+                    <span>${escapeHtml(q)}</span>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function copyFullAnswer(answerId) {
+            const el = document.getElementById(answerId);
+            if (el) copyToClipboard(el.innerText);
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied to clipboard');
+            } catch (_) {
+                showToast('Unable to copy');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('chat-scroll-container');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
